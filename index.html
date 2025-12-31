@@ -1,0 +1,354 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortex | Web Education Platform</title>
+<style>
+:root{
+  --bg:#0b0b0f;
+  --glass:rgba(255,255,255,.05);
+  --accent:#00ffff;
+  --text:#fff;
+  --muted:#b5b5c3;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,sans-serif;
+  background:radial-gradient(circle at top,#12124d,#000);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* NAV */
+header{
+  position:sticky;top:0;z-index:1000;
+  backdrop-filter:blur(12px);
+  background:rgba(10,10,20,.6);
+}
+.nav{
+  max-width:1200px;margin:auto;
+  padding:1rem;display:flex;
+  justify-content:space-between;align-items:center;
+}
+.logo{
+  font-family:'Courier New', monospace;
+  font-weight:900;
+  font-size:2rem;
+  color:#0ff;
+  text-shadow:0 0 5px #0ff,0 0 10px #0ff,0 0 20px #0ff,0 0 40px #0ff,0 0 80px #0ff;
+  animation: glitch 2s infinite;
+}
+@keyframes glitch{
+  0%{text-shadow:0 0 5px #0ff,0 0 10px #0ff;}
+  20%{text-shadow:-2px 0 5px #0ff,2px 0 10px #0ff;}
+  40%{text-shadow:2px 2px 10px #0ff,-2px -2px 15px #0ff;}
+  60%{text-shadow:-2px 2px 5px #0ff,2px -2px 10px #0ff;}
+  80%{text-shadow:2px 0 10px #0ff,-2px 0 15px #0ff;}
+  100%{text-shadow:0 0 5px #0ff,0 0 10px #0ff;}
+}
+.menu{display:none;flex-direction:column;gap:1rem}
+.menu a{color:#fff;text-decoration:none}
+.menu-btn{font-size:1.6rem;background:none;border:none;color:#fff;cursor:pointer}
+
+/* SECTIONS */
+section{
+  padding:clamp(4rem,8vw,7rem) 1rem;
+  max-width:1200px;margin:auto;
+  opacity:0;transform:translateY(40px) translateZ(0);
+  transition:0.8s ease;
+  perspective:1000px;
+}
+section.show{
+  opacity:1;transform:translateY(0) translateZ(50px);
+}
+h1,h2{text-align:center}
+h2{
+  color:var(--accent);margin-bottom:2rem;
+  text-shadow:0 0 5px var(--accent),0 0 20px var(--accent);
+  animation: neonGlow 2s infinite alternate;
+}
+@keyframes neonGlow{
+  0%{text-shadow:0 0 5px var(--accent),0 0 10px var(--accent);}
+  100%{text-shadow:0 0 20px var(--accent),0 0 40px var(--accent);}
+}
+p.center{text-align:center;color:var(--muted)}
+
+.btn{
+  margin-top:1rem;
+  padding:.6em 1.3em;
+  border-radius:999px;
+  background:var(--accent);
+  color:#000;font-weight:600;
+  border:none;cursor:pointer;
+}
+
+/* SLIDER */
+.slider{
+  display:flex;gap:1.5rem;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  perspective:1000px;
+}
+.slider::-webkit-scrollbar{display:none}
+.slider a.slide{
+  text-decoration:none;color:inherit;display:block;
+}
+.slide{
+  min-width:280px;
+  background:var(--glass);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  scroll-snap-align:start;
+  transform-style: preserve-3d;
+  transition: transform 0.5s, box-shadow 0.5s;
+  box-shadow:0 8px 24px rgba(0,255,255,0.2);
+  cursor:pointer;
+}
+.slider a.slide:hover{
+  transform: rotateY(-10deg) scale(1.05) translateZ(20px);
+  box-shadow:0 20px 40px rgba(0,255,255,0.4);
+}
+
+/* LEVELS */
+.levels{display:grid;gap:1.5rem}
+.level{
+  background:var(--glass);
+  padding:1.5rem;
+  border-radius:var(--radius);
+  border-left:4px solid var(--accent);
+  transition: transform 0.5s, box-shadow 0.5s;
+  cursor:pointer;
+  perspective:1000px;
+}
+.level h3{color:var(--accent)}
+.level p{color:var(--muted);margin-top:.5rem}
+.level:hover{
+  transform: rotateY(5deg) scale(1.02) translateZ(15px);
+  box-shadow:0 16px 32px rgba(0,255,255,0.3);
+}
+/* Expandable Details */
+.level .details{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s ease;
+}
+.level.expanded .details{
+  max-height:200px;
+}
+
+/* ABOUT */
+.about{
+  background:var(--glass);
+  border-radius:var(--radius);
+  padding:2rem;
+  text-align:center;
+  transform-style: preserve-3d;
+  transition: transform 0.5s, box-shadow 0.5s;
+  box-shadow:0 8px 24px rgba(0,255,255,0.2);
+}
+.about:hover{
+  transform: rotateY(5deg) scale(1.02) translateZ(15px);
+  box-shadow:0 20px 40px rgba(0,255,255,0.4);
+}
+.about p{max-width:800px;margin:1rem auto;color:var(--muted)}
+
+/* TITLE BACKGROUND */
+#home{
+  background-image: url('image/02.jpeg')
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius);
+  transition: background-image 1s ease-in-out;
+}
+#home .overlay{
+  background: rgba(0,0,0,0.5);
+  padding: 4rem;
+  border-radius: var(--radius);
+  text-align:center;
+}
+
+/* PLAYGROUND */
+.playground{
+  display:grid;gap:1rem;max-width:1200px;margin:auto;
+  grid-template-columns:1fr 1fr;
+}
+textarea{
+  width:100%;height:150px;
+  background:rgba(0,0,0,0.9);
+  color:#0ff;
+  border:1px solid var(--accent);
+  border-radius:var(--radius);
+  padding:0.5rem;
+  font-family:'Courier New', monospace;
+}
+iframe{
+  grid-column:span 2;width:100%;height:300px;
+  border:2px solid var(--accent);
+  border-radius:var(--radius);
+  background:#000;
+}
+.playground button{
+  grid-column:span 2;
+}
+
+/* FOOTER */
+footer{text-align:center;padding:3rem 1rem;color:var(--muted)}
+
+@media(min-width:768px){
+  .menu{display:flex;flex-direction:row;gap:2rem}
+  .menu-btn{display:none}
+  .levels{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">Vortex</div>
+    <button class="menu-btn">☰</button>
+    <div class="menu">
+      <a href="#home">Home</a>
+      <a href="#paths">Paths</a>
+      <a href="#levels">Levels</a>
+      <a href="#about">About</a>
+      <a href="#playground" class="btn">Playground</a>
+      <button class="btn" onclick="toggleLang()">EN / MM</button>
+    </div>
+  </nav>
+</header>
+
+<section id="home" class="show">
+  <div class="overlay">
+    <h1 id="title" style="font-size:3rem;"></h1>
+    <p id="subtitle" class="center"></p>
+  </div>
+</section>
+
+<section id="paths">
+  <h2>Web Learning Paths</h2>
+  <div class="slider">
+    <a href="paths/html.html" class="slide"><h3>HTML</h3><p>Structure of the web</p></a>
+    <a href="paths/css.html" class="slide"><h3>CSS</h3><p>Design & layout</p></a>
+    <a href="paths/javascript.html" class="slide"><h3>JavaScript</h3><p>Logic & interaction</p></a>
+    <a href="paths/frameworks.html" class="slide"><h3>Frameworks</h3><p>Modern UI development</p></a>
+    <a href="paths/backend.html" class="slide"><h3>Backend</h3><p>Server & database</p></a>
+  </div>
+</section>
+
+<section id="levels">
+  <h2 id="levelTitle"></h2>
+  <div class="levels" id="levelContent"></div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <div class="about">
+    <p id="aboutText"></p>
+  </div>
+</section>
+
+<section id="playground">
+  <h2>Live Code Playground</h2>
+  <div class="playground">
+    <textarea id="htmlCode" placeholder="HTML code here"></textarea>
+    <textarea id="cssCode" placeholder="CSS code here"></textarea>
+    <textarea id="jsCode" placeholder="JS code here"></textarea>
+    <button class="btn" onclick="runCode()">Run Code</button>
+    <iframe id="preview"></iframe>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Vortex Web Education</p>
+</footer>
+
+<script>
+const content={
+en:{
+ title:"Vortex Web Education 🌍",
+ subtitle:"Learn Web Development from Zero to Professional",
+ about:"Vortex is a global web education platform teaching modern web development using worldwide standards.",
+ levels:[
+  ["Foundation","Learn how internet, browsers and websites work. Understand the basics before coding.",["Internet Basics","Browser Mechanics","Website Structure"]],
+  ["Beginner","Learn HTML for structure and CSS for styling. Build simple websites.",["HTML Elements","CSS Styling","Basic Projects"]],
+  ["Intermediate","Responsive design, Flexbox, Grid and JavaScript DOM manipulation.",["Responsive Design","Flexbox & Grid","JS DOM"]],
+  ["Advanced","Frameworks, performance optimization and modern JavaScript.",["React/Vue","Performance","Modern JS"]],
+  ["Professional","Security, testing, scalable applications and best practices.",["Security","Testing","Scalable Apps"]],
+  ["Career","Real-world projects, teamwork, freelancing and job readiness.",["Project Work","Freelancing","Job Skills"]]
+ ]
+},
+mm:{
+ title:"Vortex Web Education 🌍",
+ subtitle:"Web Development ကို အခြေခံမှ အဆင့်မြင့်အထိ သင်ကြားပေးသော Platform",
+ about:"Vortex သည် ကမ္ဘာအဆင့် Web Education Standard များအတိုင်း သင်ကြားပေးသော Platform ဖြစ်ပါသည်။",
+ levels:[
+  ["Foundation","အင်တာနက်၊ Browser၊ Website အလုပ်လုပ်ပုံကို နားလည်စေပါသည်။",["အင်တာနက် အခြေခံ","Browser လုပ်ဆောင်ပုံ","Website အခြေခံ"]],
+  ["Beginner","HTML နှင့် CSS ကို အသုံးပြုပြီး အခြေခံ Website များ တည်ဆောက်နိုင်အောင် သင်ကြားပါသည်။",["HTML Elements","CSS Styling","Basic Projects"]],
+  ["Intermediate","Responsive Design၊ Flexbox၊ Grid နှင့် JavaScript DOM ကို လေ့လာပါသည်။",["Responsive Design","Flexbox & Grid","JS DOM"]],
+  ["Advanced","Framework များ၊ Performance Optimization နှင့် Modern JavaScript။",["React/Vue","Performance","Modern JS"]],
+  ["Professional","Security၊ Testing နှင့် Scalable Web Application များ။",["Security","Testing","Scalable Apps"]],
+  ["Career","အမှန်တကယ် Project များ၊ Freelancing နှင့် Job Ready Skill များ။",["Project Work","Freelancing","Job Skills"]]
+ ]
+}
+};
+
+let lang="en";
+
+function render(){
+ document.getElementById("title").innerText=content[lang].title;
+ document.getElementById("subtitle").innerText=content[lang].subtitle;
+ document.getElementById("aboutText").innerText=content[lang].about;
+
+ const box=document.getElementById("levelContent");
+ box.innerHTML="";
+ content[lang].levels.forEach(l=>{
+   let details="";
+   l[2].forEach(d=>details+=`<li>${d}</li>`);
+   box.innerHTML+=`
+    <div class="level" onclick="toggleDetail(this)">
+      <h3>${l[0]}</h3>
+      <p class="summary">${l[1]}</p>
+      <div class="details"><ul>${details}</ul></div>
+    </div>`;
+ });
+}
+
+function toggleLang(){
+ lang=lang==="en"?"mm":"en";
+ render();
+}
+
+/* Toggle level details */
+function toggleDetail(el){
+ el.classList.toggle("expanded");
+}
+
+/* Scroll Animation */
+const observer=new IntersectionObserver(e=>{
+ e.forEach(i=>{if(i.isIntersecting)i.target.classList.add("show")});
+},{threshold:.2});
+document.querySelectorAll("section").forEach(s=>observer.observe(s));
+
+/* Mobile Menu */
+document.querySelector(".menu-btn").onclick=()=>{
+ const m=document.querySelector(".menu");
+ m.style.display=m.style.display==="flex"?"none":"flex";
+};
+
+/* Live Playground */
+function runCode(){
+  const html=document.getElementById("htmlCode").value;
+  const css=document.getElementById("cssCode").value;
+  const js=document.getElementById("jsCode").value;
+  const iframe=document.getElementById("preview");
+  iframe.srcdoc=`<html><head><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`;
+}
+
+render();
+</script>
+</body>
+</html>
